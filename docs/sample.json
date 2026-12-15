@@ -1,0 +1,237 @@
+{
+  "version": 1,
+  "input": {
+    "samples": [
+      {
+        "id": "train/Cinder-01.png",
+        "split": "train",
+        "cost": 1,
+        "lock": false
+      },
+      {
+        "id": "train/Alpine-01.png",
+        "split": "train",
+        "cost": 1,
+        "lock": false
+      },
+      {
+        "id": "train/Alpine-02.png",
+        "split": "train",
+        "cost": 1,
+        "lock": false
+      },
+      {
+        "id": "train/Alpine-03.png",
+        "split": "train",
+        "cost": 1,
+        "lock": false
+      },
+      {
+        "id": "train/Delta-03.png",
+        "split": "train",
+        "cost": 3,
+        "lock": false
+      },
+      {
+        "id": "train/Night-01.png",
+        "split": "train",
+        "cost": 1,
+        "lock": false
+      },
+      {
+        "id": "train/Dawn-01.png",
+        "split": "train",
+        "cost": 1,
+        "lock": false
+      },
+      {
+        "id": "train/North-02.png",
+        "split": "train",
+        "cost": 1,
+        "lock": false
+      },
+      {
+        "id": "val/Cinder-02.png",
+        "split": "val",
+        "cost": 1,
+        "lock": false
+      },
+      {
+        "id": "val/Cinder-03.png",
+        "split": "val",
+        "cost": 1,
+        "lock": false
+      },
+      {
+        "id": "val/Cinder-04.png",
+        "split": "val",
+        "cost": 1,
+        "lock": false
+      },
+      {
+        "id": "val/Alpine-01.png",
+        "split": "val",
+        "cost": 1,
+        "lock": false
+      },
+      {
+        "id": "val/Delta-01.png",
+        "split": "val",
+        "cost": 1,
+        "lock": false
+      },
+      {
+        "id": "val/Night-02.png",
+        "split": "val",
+        "cost": 2,
+        "lock": false
+      },
+      {
+        "id": "val/Dawn-01.png",
+        "split": "val",
+        "cost": 1,
+        "lock": false
+      },
+      {
+        "id": "val/North-01.png",
+        "split": "val",
+        "cost": 1,
+        "lock": false
+      }
+    ],
+    "edges": [
+      [
+        1,
+        11
+      ],
+      [
+        6,
+        14
+      ],
+      [
+        7,
+        15
+      ],
+      [
+        2,
+        11
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        4,
+        12
+      ],
+      [
+        5,
+        13
+      ],
+      [
+        3,
+        11
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        0,
+        10
+      ]
+    ]
+  },
+  "proof": {
+    "feasible": true,
+    "cost": 6,
+    "dual": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "keepTrain": [
+      0,
+      5,
+      11,
+      12,
+      14,
+      15
+    ],
+    "keepVal": [
+      0,
+      5,
+      6,
+      7,
+      11,
+      12
+    ],
+    "status": [
+      "always",
+      "never",
+      "never",
+      "never",
+      "never",
+      "always",
+      "optional",
+      "optional",
+      "never",
+      "never",
+      "never",
+      "always",
+      "always",
+      "never",
+      "optional",
+      "optional"
+    ]
+  },
+  "policy": "keepVal",
+  "limit": 4,
+  "reviewed": false,
+  "sha256": [
+    "ff954c7df20b174b27ddf38e118b7b52df2cde4588931aa2029017702c6391ef",
+    "a3f8609f778debecfb3cb8bd90e7b53eb53c64bb5ad3b21018aeb115ea2c4805",
+    "a97e772c88292ee492f849021caef249c64d02f5890ea354f4ae47c1d5030e68",
+    "2c7ab0b4046dd1df577e47152af155bb7d18cd4f35e2f30016cf422245d800e1",
+    "cf624f0b7540f7661b662da85a4edd7ff2d5df73258c55ac5a0afafeb02a9e54",
+    "7ba0cf811f3410662651ceba9a1c71d015aa4d710c4fd941801dd588c1e2776f",
+    "eaa9523f81072a5ddc90e9e8e9276eb2549321ed065017b2b6e0d6a23cb472fe",
+    "271907d82eff78d37a54a8192a2e75213e4cbffe21f0eb5c694d1eb844708811",
+    "81c34d416e588c744a35d9df0c29e9c4b584febc2be37c3f932f27de09221631",
+    "7ddc56490b8af3c1c5f02408cf009d85f5c0c9796f0dae4ac9cf82189dbb1f8a",
+    "975213bc62652c4bdd0af1632ca7bdc03bafbad640afe0278cc7b9a0af60e5de",
+    "a3f8609f778debecfb3cb8bd90e7b53eb53c64bb5ad3b21018aeb115ea2c4805",
+    "5e9b8c374f09ca358097183bdaff67571f120fffac973f8334f78b446c30514a",
+    "18e01c5e58eacf94146b5cf34577aa86c4862e6c8844315dcd49919374e23541",
+    "eaa9523f81072a5ddc90e9e8e9276eb2549321ed065017b2b6e0d6a23cb472fe",
+    "aa8582d078db3032d976f9cffd5bb9d86880e33d72df4c07b1c86f105935022a"
+  ],
+  "reviews": [],
+  "quarantine": [
+    "train/Cinder-01.png",
+    "train/Night-01.png",
+    "train/Dawn-01.png",
+    "train/North-02.png",
+    "val/Alpine-01.png",
+    "val/Delta-01.png"
+  ],
+  "retain": [
+    "train/Alpine-01.png",
+    "train/Alpine-02.png",
+    "train/Alpine-03.png",
+    "train/Delta-03.png",
+    "val/Cinder-02.png",
+    "val/Cinder-03.png",
+    "val/Cinder-04.png",
+    "val/Night-02.png",
+    "val/Dawn-01.png",
+    "val/North-01.png"
+  ]
+}

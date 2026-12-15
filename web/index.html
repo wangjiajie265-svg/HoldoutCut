@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HoldoutCut · 图像划分审查</title>
+    <style>
+      /* design.css */
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="bar shell">
+        <div class="brand">
+          <svg viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M0 9Q0 0 9 0H35L19 16H0Z" fill="#6645ed" />
+            <path d="M36 27Q36 36 27 36H1L17 20H36Z" fill="#f96550" />
+            <circle cx="8" cy="27" r="3.6" fill="#6645ed" /></svg
+          >HoldoutCut
+        </div>
+        <div class="actions">
+          <button class="plain" id="help">说明</button><button id="open">导入<span>图片</span></button
+          ><button id="export" class="black">导出<span>清单</span> ↓</button>
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="heading">
+        <div>
+          <div id="source"></div>
+          <h1>图像划分审查</h1>
+        </div>
+        <div class="threshold">
+          <div class="row"><label for="limit">缩略图平均色差上限</label><output id="percent"></output></div>
+          <input id="limit" type="range" min="0" max="15" value="4" step="0.5" />
+        </div>
+      </div>
+      <div class="work">
+        <section class="panel queue">
+          <div class="row">
+            <h2>跨集图片对</h2>
+            <b id="num"></b>
+          </div>
+          <select id="filter" aria-label="筛选图片对">
+            <option value="all">全部候选</option>
+            <option value="review">待复核</option>
+            <option value="yes">确认重复</option>
+            <option value="no">排除误报</option>
+          </select>
+          <div id="list"></div>
+          <div class="row pages">
+            <button id="prev" aria-label="上一页">←</button><span id="page"></span
+            ><button id="next" aria-label="下一页">→</button>
+          </div>
+        </section>
+        <div class="center">
+          <section class="panel compare">
+            <div class="row">
+              <h2>比对原图</h2>
+              <div class="modes">
+                <button data-view="pair" class="active">并排</button><button data-view="wipe">滑动</button
+                ><button data-view="diff">差异</button>
+              </div>
+            </div>
+            <div id="empty" hidden>没有符合条件的图片对。</div>
+            <div id="pair">
+              <div id="viewer">
+                <div class="tag t">训练集</div>
+                <div class="tag v">验证集</div>
+                <img id="a" alt="训练图片" /><img id="b" alt="验证图片" /><canvas
+                  hidden
+                  id="diff"
+                  width="480"
+                  height="320"
+                ></canvas
+                ><input type="range" aria-label="滑动比较" hidden id="wipe" min="0" max="100" value="50" />
+              </div>
+              <div class="row" id="evidence"></div>
+              <div class="decision">
+                <button id="reject">排除误报</button><button id="reset">重置</button
+                ><button id="confirm" class="purple">确认重复</button>
+              </div>
+            </div>
+          </section>
+          <section class="panel costs">
+            <div class="row">
+              <h2>样本保留设置</h2>
+              <button class="plain" id="unlock">重置全部</button>
+            </div>
+            <div id="samples"></div>
+            <div class="note">代价越高越倾向于保留。锁定后，关联冲突由另一端承担。</div>
+          </section>
+        </div>
+        <aside>
+          <section class="panel plan">
+            <div class="row">
+              <h2>最小代价方案</h2>
+              <span class="pill" id="verified"></span>
+            </div>
+            <div id="bill"></div>
+            <div class="modes">
+              <button id="keepVal" class="active">同价保验证集</button
+              ><button id="keepTrain">同价保训练集</button>
+            </div>
+            <div class="settings">
+              <label><input id="reviewed" type="checkbox" />仅按已确认重复的图片对求解</label>
+            </div>
+            <div id="totals"></div>
+          </section>
+          <section class="panel pool">
+            <div class="row">
+              <h2>本方案拟隔离</h2>
+              <button class="plain" id="audit">查看凭证 ↗</button>
+            </div>
+            <div id="items"></div>
+            <div class="note">「可换」表示另一个同价方案能保留它。切换时可能要同时替换多张图片。</div>
+          </section>
+        </aside>
+      </div>
+      <div class="foot">
+        <span>HoldoutCut / 0.1.0</span><span>仅生成复核建议 · 不修改图片和文件夹</span>
+      </div>
+    </main>
+    <dialog id="importer">
+      <div class="row">
+        <h2>导入两组图片</h2>
+        <button class="close">关闭</button>
+      </div>
+      <p>
+        每组 1 至 200 张 JPEG、PNG 或 WebP，每张最大 16 MiB。请使用组内唯一的文件名，所有图片合计不超过 350
+        MiB。
+      </p>
+      <label>训练集<input id="train" type="file" multiple accept="image/jpeg,image/png,image/webp" /></label
+      ><label>验证集<input id="val" type="file" multiple accept="image/jpeg,image/png,image/webp" /></label>
+      <p>
+        载入新数据将替换当前工作区，请先导出需要的记录。已保存的 JSON
+        与同一批图片一起载入，可恢复复核结果和约束。
+      </p>
+      <label>已有报告，可选<input id="report" type="file" accept=".json" /></label>
+      <p id="error" role="status"></p>
+      <div class="row">
+        <button id="demo">重载示例</button><button id="run" class="purple">开始审查</button>
+      </div>
+    </dialog>
+    <dialog id="proof">
+      <div class="row">
+        <h2>为什么这个代价最低？</h2>
+        <button class="close">关闭</button>
+      </div>
+      <div id="details"></div>
+    </dialog>
+    <dialog id="guide">
+      <div class="row">
+        <h2>如何审查跨集重复</h2>
+        <button class="close">关闭</button>
+      </div>
+      <p>
+        每张图片按白色背景缩放到 24 × 24，比较对应 RGB 通道的平均绝对差，除以
+        255。分数越低，缩略图越像。字节完全相同另用 SHA-256 标明。示例为程序绘制的插画。
+      </p>
+      <p>
+        缩放、裁切、旋转、颜色变化可能漏检。相似配色也可能误报。并排模式显示完整图片，滑动和差异模式拉伸到同一尺寸。差异图把通道差放大四倍。
+      </p>
+      <p>
+        默认纳入未排除的候选，确认过的图片对在降低阈值后仍保留。可以只处理已确认的重复项。每条冲突至少隔离一端。程序不移动图片，不推断类别，也不处理组内重复。
+      </p>
+      <p>
+        若验证集必须保持不动，可逐张锁定或在方案区锁定整个验证集。数据已用于训练时，移出训练样本不能消除已有模型的影响。用新划分重新训练并保留独立的最终评测集。
+      </p>
+      <p>导出报告包含文件名、指纹、样本代价、复核记录和最优性凭证。它不包含原图。请在分享前核对文件名。</p>
+    </dialog>
+    <div id="notice" role="status"></div>
+    <script>
+      /* core.js */
+    </script>
+    <script>
+      /* app.js */
+    </script>
+  </body>
+</html>
